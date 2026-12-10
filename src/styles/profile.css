@@ -1,0 +1,453 @@
+/* =========================================================
+   PROFILE — dialog profil pembalap & lightbox foto
+   ========================================================= */
+
+.profile {
+  position: fixed;
+  inset: 0;
+  width: min(1120px, calc(100vw - 32px));
+  height: min(740px, calc(100dvh - 32px));
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  background: var(--ink);
+  border: 1px solid var(--line-strong);
+  color: var(--text);
+}
+
+.profile[open] {
+  display: grid;
+  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+  animation: dialogIn 0.4s var(--ease);
+}
+
+.profile::backdrop,
+.lightbox::backdrop {
+  background: rgba(4, 4, 6, 0.88);
+}
+
+@keyframes dialogIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.985);
+  }
+}
+
+/* ---------- Sisi visual ---------- */
+
+.profile-visual {
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--team);
+}
+
+.profile-visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 8%;
+}
+
+.profile-visual::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(8, 8, 10, 0.92) 0%, rgba(8, 8, 10, 0.5) 34%, transparent 62%);
+}
+
+.profile-visual::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 8px;
+  background: var(--team);
+}
+
+.profile-nameplate {
+  position: absolute;
+  inset: auto 28px 34px;
+  display: grid;
+  gap: 8px;
+}
+
+.profile-nameplate > .mono {
+  color: var(--accent-text);
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+.profile-nameplate h2 {
+  display: grid;
+  gap: 4px;
+  font-size: clamp(3rem, 6.4vw, 5.4rem);
+  line-height: 0.84;
+  overflow-wrap: anywhere;
+}
+
+.profile-nameplate h2 small {
+  color: #e4e4e8;
+  font: 600 0.95rem / 1 var(--font-mono);
+  font-style: normal;
+  letter-spacing: 0.2em;
+}
+
+.profile-nameplate > p:last-child {
+  color: #d9d9de;
+  font-size: 0.95rem;
+}
+
+/* ---------- Sisi informasi ---------- */
+
+.profile-main {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.profile-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  background: var(--black);
+  border: 1px solid var(--line-strong);
+  color: var(--text);
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.profile-close:hover {
+  background: var(--red);
+  border-color: var(--red);
+}
+
+.profile-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 72px 0 32px;
+  border-bottom: 1px solid var(--line);
+}
+
+.tabs {
+  display: flex;
+  gap: 26px;
+}
+
+.tab {
+  padding: 24px 0 18px;
+  border-bottom: 3px solid transparent;
+  color: var(--dim);
+  font: 700 1.1rem / 1 var(--font-display);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.tab:hover {
+  color: var(--text);
+}
+
+.tab[aria-selected="true"] {
+  color: var(--text);
+  border-color: var(--red);
+}
+
+.profile-panel {
+  flex: 1;
+  min-height: 0;
+  padding: 30px 32px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.profile-panel:focus-visible {
+  outline-offset: -4px;
+}
+
+.profile-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 32px;
+  border-top: 1px solid var(--line);
+  color: var(--dim);
+  font-size: 0.66rem;
+}
+
+/* ---------- Isi panel ---------- */
+
+.p-head {
+  display: grid;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.p-head h3 {
+  font-size: clamp(2.4rem, 4vw, 3.4rem);
+  line-height: 0.9;
+}
+
+.p-head .accent {
+  color: var(--red);
+}
+
+.p-bio {
+  max-width: 56ch;
+  margin-bottom: 24px;
+  color: var(--muted);
+  font-size: 1.1rem;
+}
+
+.p-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.p-grid > div {
+  display: grid;
+  gap: 8px;
+  padding: 16px 18px;
+  background: var(--surface-l2);
+  border-left: 3px solid var(--team);
+}
+
+.p-grid dt,
+.p-highlight .mono {
+  color: var(--dim);
+  font-size: 0.68rem;
+}
+
+.p-grid dd {
+  font: 700 1.5rem / 1.1 var(--font-display);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.p-highlight {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 18px 20px;
+  background: color-mix(in srgb, var(--team) 14%, var(--surface-l1));
+  border: 1px solid color-mix(in srgb, var(--team) 40%, transparent);
+}
+
+.p-highlight strong {
+  font: 800 1.9rem / 1 var(--font-display);
+  font-style: italic;
+  text-transform: uppercase;
+}
+
+.career {
+  display: grid;
+}
+
+.career li {
+  position: relative;
+  display: grid;
+  gap: 4px;
+  margin-left: 7px;
+  padding: 0 0 26px 30px;
+  border-left: 2px solid var(--line-strong);
+}
+
+.career li:last-child {
+  padding-bottom: 0;
+  border-color: transparent;
+}
+
+.career li::before {
+  content: "";
+  position: absolute;
+  left: -8px;
+  top: 2px;
+  width: 14px;
+  height: 14px;
+  background: var(--team);
+  transform: skewX(-20deg);
+}
+
+.career small {
+  color: var(--dim);
+  font-size: 0.68rem;
+}
+
+.career strong {
+  font: 700 1.5rem / 1.1 var(--font-display);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.career p {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 14px;
+}
+
+.shot {
+  display: grid;
+  gap: 8px;
+}
+
+.shot-open {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--surface-l2);
+  cursor: zoom-in;
+}
+
+.shot-open img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s var(--ease);
+}
+
+.shot-open:hover img {
+  transform: scale(1.06);
+}
+
+.shot-tag {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  padding: 6px 14px 6px 12px;
+  background: var(--team);
+  color: var(--team-ink);
+  font-size: 0.68rem;
+  font-weight: 600;
+}
+
+.shot figcaption {
+  color: var(--dim);
+  font-size: 0.66rem;
+}
+
+.p-note {
+  margin-top: 16px;
+  color: var(--dim);
+  font-size: 0.85rem;
+}
+
+/* ---------- Lightbox ---------- */
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  width: min(1100px, 96vw);
+  max-height: 94dvh;
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  background: var(--black);
+  border: 1px solid var(--line-strong);
+  color: var(--text);
+}
+
+.lightbox figure {
+  display: grid;
+}
+
+.lightbox img {
+  width: 100%;
+  max-height: calc(94dvh - 56px);
+  object-fit: contain;
+  background: #000;
+}
+
+.lightbox figcaption {
+  padding: 16px 20px;
+  color: var(--muted);
+  font-size: 0.74rem;
+}
+
+/* ---------- Mobile ---------- */
+
+@media (max-width: 899px) {
+  .profile {
+    width: 100vw;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    border: 0;
+  }
+
+  .profile[open] {
+    grid-template-columns: 1fr;
+    grid-template-rows: 210px minmax(0, 1fr);
+  }
+
+  .profile-nameplate {
+    inset: auto 20px 20px;
+  }
+
+  .profile-nameplate h2 {
+    font-size: 2.8rem;
+  }
+
+  .profile-nameplate > p:last-child,
+  .profile-nameplate > .mono {
+    display: none;
+  }
+
+  .profile-bar {
+    padding-left: 20px;
+    padding-right: 68px;
+    flex-wrap: wrap;
+    gap: 0 12px;
+  }
+
+  .tabs {
+    gap: 18px;
+  }
+
+  .tab {
+    padding: 16px 0 12px;
+    font-size: 1rem;
+  }
+
+  .profile-bar .seg {
+    order: 3;
+    width: 100%;
+    padding-bottom: 12px;
+  }
+
+  .profile-panel {
+    padding: 22px 20px;
+  }
+
+  .profile-foot {
+    display: none;
+  }
+
+  .p-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .profile[open] {
+    animation: none;
+  }
+
+  .shot-open img {
+    transition: none;
+  }
+}

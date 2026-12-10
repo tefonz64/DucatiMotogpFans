@@ -1,0 +1,54 @@
+/* =========================================================
+   TOKENS — warna, tipografi, bentuk
+   Sistem visual: "siaran balap" — layar timing, nomor balap,
+   potongan sudut (chamfer), dan satu aksen merah Ducati.
+   Warna tim (kuning VR46, biru Gresini) hanya dipakai untuk
+   penanda tim, tidak untuk dekorasi.
+   ========================================================= */
+
+:root {
+  /* Permukaan (gelap → terang) */
+  --black: #08080a;
+  --ink: #0d0d10;
+  --surface-l1: #111115;
+  --surface-l2: #18181d;
+  --surface-l3: #222228;
+  --paper: #f1eee8;
+  --paper-ink: #0b0b0d;
+
+  /* Teks */
+  --text: #f4f2ee;
+  --muted: #a4a4ad;
+  --dim: #8a8a93;
+
+  /* Aksen */
+  --red: #e10600;
+  --red-deep: #9b0400;
+  --accent-text: #ff4b45;
+
+  /* Warna tim */
+  --team-factory: #e10600;
+  --team-vr46: #e6ef00;
+  --team-gresini: #8db4e2;
+
+  /* Garis & tepi */
+  --line: rgba(255, 255, 255, 0.1);
+  --line-strong: rgba(255, 255, 255, 0.2);
+  --edge: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+
+  /* Tipografi */
+  --font-display: "Barlow Condensed", "Arial Narrow", Impact, sans-serif;
+  --font-body: "Barlow", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  /* Gerak */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  /* Bentuk */
+  --cut: 18px;
+  --cut-sm: 10px;
+
+  /* Tata letak */
+  --page-pad: clamp(20px, 4vw, 56px);
+  --page-max: 1320px;
+}
